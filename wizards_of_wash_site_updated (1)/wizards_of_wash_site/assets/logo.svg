@@ -1,0 +1,15 @@
+<svg width="170" height="36" viewBox="0 0 680 144" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e6c55a"/>
+      <stop offset="100%" stop-color="#d4af37"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#g)" stroke="#b8972b" stroke-width="2">
+    <path d="M18 92c52-36 124-50 210-50 86 0 158 14 210 50h-40c-40-24-110-34-170-34S108 68 68 92H18z"/>
+    <circle cx="136" cy="100" r="12"/>
+    <circle cx="372" cy="100" r="12"/>
+    <rect x="156" y="58" width="110" height="16" rx="8"/>
+  </g>
+  <text x="410" y="110" font-size="44" font-family="Montserrat,Arial" fill="url(#g)" font-weight="800">Wizards of Wash</text>
+</svg>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wizards of Wash — Mobile Car Detailing</title>
+  <meta name="description" content="Wizards of Wash — premium mobile car detailing. We come to you. Book packages, view pricing, and contact our team.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <div class="brand"><img src="assets/logo.svg" alt="Wizards of Wash" style="height:32px;vertical-align:middle;margin-right:8px"> <span class="brand-glow">Wizards</span> of Wash</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#packages">Packages</a>
+      <a href="#contact">Contact</a>
+      <button class="btn small outline" id="openCart" aria-label="Cart">🛒</button>
+      <button class="btn small solid" id="openAccount" aria-label="Account">👤</button>
+    </nav>
+  </div>
+</header>
+
+<main id="home" class="hero" style="--hero:url('assets/photo_01.png')">
+  <div class="overlay"></div>
+  <div class="hero-inner container">
+    <h1>Car Detailing — From the Comfort of Your Home.</h1>
+    <p class="sub">Serving our city &amp; beyond. We bring the shine to your driveway.</p>
+    <div class="cta-row">
+      <button class="btn solid" id="bookBtn">Book Online</button>
+      <a class="btn ghost" href="#why">Why choose us?</a>
+    </div>
+  </div>
+</main>
+
+<section id="why" class="container why">
+  <h2>Why Choose Us?</h2>
+  <div class="cards">
+    <article class="card">
+      <img src="assets/photo_02.png" alt="Our service" />
+      <h3>Our Service</h3>
+      <p>From wiping down the dash to extracting carpets, we do what it takes to make your vehicle look brand new.</p>
+      <a class="btn outline" href="#contact">Contact</a>
+    </article>
+    <article class="card">
+      <img src="assets/photo_03.png" alt="Convenience" />
+      <h3>For Your Convenience</h3>
+      <p>We make scheduling a detail simple and stress‑free. Book the exact package you want and we’ll arrive ready to work.</p>
+      <a class="btn outline" href="#pricing">Pricing</a>
+    </article>
+    <article class="card">
+      <img src="assets/photo_04.png" alt="Packages" />
+      <h3>Packages</h3>
+      <p>We offer packages so you can quickly decide what fits your needs. Final price depends on size and condition.</p>
+      <a class="btn outline" href="#packages">Packages</a>
+    </article>
+  </div>
+</section>
+
+<section id="pricing" class="container pricing">
+  <h2>Pricing</h2>
+  <div class="grid">
+    <div>
+      <h3>How much will it cost?</h3>
+      <p>It depends. Every vehicle is different. Size, condition, and the steps you want us to take all affect time and price. That's why our packages show <strong>starting at</strong> prices for a small, lightly‑soiled vehicle with no stains or pet hair.</p>
+      <p>Add‑ons like trim protection, fabric protection, stain removal, pet hair removal, clay bar, and ceramic coating are available. If you want a lightning‑fast quote, click any package below to pick a date and tell us about your vehicle — we’ll confirm the final price before we start.</p>
+    </div>
+    <img class="rounded" src="assets/photo_05.png" alt="Foam wash">
+  </div>
+</section>
+
+<section id="packages" class="container packages">
+  <h2>Online Appointments</h2>
+  <div class="tabs" role="tablist" aria-label="Package Filters">
+    <button class="tab active" data-filter="all">All Services</button>
+    <button class="tab" data-filter="interior">Interior Packages</button>
+    <button class="tab" data-filter="exterior">Exterior Packages</button>
+    <button class="tab" data-filter="full">Full Detail Packages</button>
+  </div>
+
+  <div class="package-grid" id="packageGrid">
+    <!-- Cards injected by JS from packages array -->
+  </div>
+</section>
+
+<section id="contact" class="container contact">
+  <h2>Stay Connected</h2>
+  <div class="contact-grid">
+    <div class="box">
+      <h3>Social Media</h3>
+      <p>We post our details and updates on Instagram. Follow along to see our latest transformations.</p>
+      <a class="btn solid" href="#" onclick="alert('Hook up your real Instagram link in index.html'); return false;">Follow Us</a>
+    </div>
+    <div class="box">
+      <h3>Our Quality Promise</h3>
+      <p>We provide a stress‑free experience to new and returning customers. If there’s ever an issue, contact us immediately and we’ll make it right.</p>
+      <a class="btn outline" href="#" onclick="document.getElementById('contactForm').scrollIntoView({behavior:'smooth'});">Contact Us</a>
+    </div>
+  </div>
+
+  <form id="contactForm" class="contact-form">
+    <label>
+      Your Name
+      <input required type="text" placeholder="Full name">
+    </label>
+    <label>
+      Email
+      <input required type="email" placeholder="name@email.com">
+    </label>
+    <label>
+      Message
+      <textarea rows="4" placeholder="Tell us about your vehicle and location"></textarea>
+    </label>
+    <button class="btn solid" type="submit">Send</button>
+    <p class="muted">This demo form shows success in‑page. Connect to your backend or form provider when you’re ready.</p>
+  </form>
+</section>
+
+<footer class="site-footer">
+  <div class="container small">
+    <p>© 2025 Wizards of Wash. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Booking Modal -->
+<dialog id="bookingModal">
+  <form method="dialog" class="booking">
+    <header>
+      <h3 id="bookingTitle">Book a Package</h3>
+      <button class="icon" value="cancel" aria-label="Close">✕</button>
+    </header>
+
+    <div class="booking-body">
+      <div class="booking-steps">
+        <label>Choose Package
+          <select id="bookingPackage"></select>
+        </label>
+
+        <label>Choose Date
+          <input id="bookingDate" type="date" min="" required>
+        </label>
+
+        <label>Choose Time
+          <select id="bookingTime" required>
+            <option value="">Select a time</option>
+          </select>
+        </label>
+
+        <fieldset class="address">
+          <legend>Service Address (we come to you)</legend>
+          <input id="addr1" placeholder="Street Address" required />
+          <input id="addr2" placeholder="Apt, Suite (optional)" />
+          <div class="row">
+            <input id="city" placeholder="City" required />
+            <input id="state" placeholder="State" required />
+            <input id="zip" placeholder="Postal / Zip" required />
+          </div>
+        </fieldset>
+      </div>
+
+      <aside class="booking-summary">
+        <h4>Summary</h4>
+        <div id="summaryContent"></div>
+        <button class="btn solid" id="confirmBooking" type="button">Confirm Booking</button>
+      </aside>
+    </div>
+
+    <p class="muted center">You can fully customize services, add‑ons, and pricing in the code.</p>
+  </form>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
